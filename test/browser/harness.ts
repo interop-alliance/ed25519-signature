@@ -1,7 +1,8 @@
 // Browser harness: imported via the Vite dev server inside page.evaluate.
-// Vite resolves the bare deps and (via vite.config.ts alias) remaps the JCS
-// suite's sha256.js to sha256-browser.ts, so a JCS round-trip exercises the
-// crypto.subtle path. Reuses the node mock-data and document loader.
+// Vite resolves the bare deps, and the `browser` field of
+// `@interop/data-integrity-proof` selects its WebCrypto digest, so a JCS
+// round-trip exercises the crypto.subtle path. Reuses the node mock-data and
+// document loader.
 import { DataIntegrityProof } from '@interop/data-integrity-proof'
 import jsigs from '@interop/jsonld-signatures'
 import { Ed25519VerificationKey } from '@interop/ed25519-verification-key'

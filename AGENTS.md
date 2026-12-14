@@ -76,7 +76,8 @@ The `test` script does **not** run the dev typecheck; run
   on a dedicated port (5183, `strictPort`) rather than Vite's default 5173, so
   another checkout's dev server cannot be reused by Playwright and serve its own
   SPA fallback in place of our modules. The specs (`suites.spec.ts`, one
-  sign/verify round-trip per suite, exercising `sha256-browser.ts`) pass. They
+  sign/verify round-trip per suite, exercising the WebCrypto digest from
+  `@interop/data-integrity-proof`) pass. They
   were previously blocked on `@digitalcredentials` loader-chain packaging bugs;
   switching to the `@interop/security-document-loader` fork (clean ESM,
   `@interop/did-io`) cleared them. See `refactor-plan.md` §13.
@@ -122,8 +123,6 @@ src/
   core/                        genuinely shared, deliberately thin
     createVerifier.ts          key import via @interop/ed25519-verification-key
     createSigner.ts            signer wrapper that injects `algorithm`
-    sha256.ts / sha256-browser.ts / sha256-reactnative.ts
-                               platform-split SHA-256
     requiredAlgorithm.ts       'Ed25519'
   ed25519-signature-2020/
     index.ts                   Ed25519Signature2020 (DataIntegrityProof subclass)
@@ -169,12 +168,10 @@ Do not try to abstract over them:
   internally during verification.
 - `createSigner(keyPair)` / `ensureSignerAlgorithm(signer)` — helpers callers use
   to produce a signer for the sign path.
-- `sha256` — Node (`node:crypto`) with a `crypto.subtle` browser variant,
-  remapped via the `browser` field in `package.json`
-  (`./dist/core/sha256.js` → `./dist/core/sha256-browser.js`). A React Native
-  variant backed by `@noble/hashes` is remapped the same way via the
-  `react-native` field (`./dist/core/sha256-reactnative.js`). The JSON-LD/JCS
-  canonicalizers are pure JS and need no split.
+- SHA-256 is not part of the core. The JCS suite calls `sha256digest()` from
+  `@interop/data-integrity-proof`, which selects `node:crypto`, WebCrypto, or
+  `@noble/hashes` per environment. The JSON-LD/JCS canonicalizers are pure JS
+  and need no split.
 - `requiredAlgorithm = 'Ed25519'`.
 
 No base58 / proofValue helpers live here: encoding is owned entirely by

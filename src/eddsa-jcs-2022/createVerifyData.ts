@@ -1,4 +1,4 @@
-import { sha256 } from '../core/sha256.js'
+import { sha256digest } from '@interop/data-integrity-proof'
 import type { IProofDescription } from '@interop/data-integrity-core'
 
 const NAME = 'eddsa-jcs-2022'
@@ -91,9 +91,9 @@ export function createVerifyDataFn(
 
     const [proofHash, docHash] = await Promise.all([
       canonizeProof(proof, cryptosuite.canonize.bind(cryptosuite)).then(jcs =>
-        sha256({ string: jcs })
+        sha256digest({ string: jcs })
       ),
-      cryptosuite.canonize(document).then(jcs => sha256({ string: jcs }))
+      cryptosuite.canonize(document).then(jcs => sha256digest({ string: jcs }))
     ])
 
     return concat(proofHash, docHash)

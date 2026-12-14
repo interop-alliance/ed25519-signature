@@ -1,5 +1,13 @@
 # @interop/ed25519-signature Changelog
 
+## 7.4.0 - TBD
+
+### Changed
+
+- Hash with `sha256digest()` from `@interop/data-integrity-proof`, replacing
+  the local per-environment SHA-256 files and their `browser` and
+  `react-native` field mappings.
+
 ## 7.3.0 - 2026-12-13
 
 ### Added

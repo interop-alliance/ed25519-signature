@@ -12,17 +12,14 @@ importers:
         specifier: ^8.14.0
         version: 8.14.0
       '@interop/data-integrity-proof':
-        specifier: ^3.4.8
-        version: 3.4.8
+        specifier: ^3.5.1
+        version: 3.5.1
       '@interop/ed25519-verification-key':
         specifier: ^8.2.2
         version: 8.2.2
       '@interop/jsonld':
         specifier: ^9.0.3
         version: 9.0.3
-      '@noble/hashes':
-        specifier: ^2.5.0
-        version: 2.5.0
       canonicalize:
         specifier: ^3.0.0
         version: 3.0.0
@@ -216,8 +213,8 @@ packages:
     resolution: {integrity: sha512-FGj+D6VLb3q+UxAA5PRB0caoj5/cdpDLRW7Hu5cMI7xnpsEABnEi5leOL/BonTtSM6T/OdE/cuTOcrba0TGPdQ==}
     engines: {node: '>=24.0'}
 
-  '@interop/data-integrity-proof@3.4.8':
-    resolution: {integrity: sha512-4L7WlVxw4D7gQ80RWP40GVlAIq2ptY4qqKH863k3iy+LJAuNnPes8RrVwxzKv0FUEjFI8AdrZ/fdnLD2yoCr5A==}
+  '@interop/data-integrity-proof@3.5.1':
+    resolution: {integrity: sha512-15NfbmLc7Dt++FscE2bd7QaZgbDGEdOnNXfy/5K1tpgt3VKgH3OAT0eHIzhn8+vVhUaBwHV6/c8DQLbhZfCeVA==}
     engines: {node: '>=24.0'}
 
   '@interop/did-io@4.2.2':
@@ -1313,11 +1310,11 @@ snapshots:
     dependencies:
       '@scure/base': 2.3.0
 
-  '@interop/data-integrity-proof@3.4.8':
+  '@interop/data-integrity-proof@3.5.1':
     dependencies:
-      '@interop/data-integrity-core': 8.9.0
+      '@interop/data-integrity-core': 8.14.0
       '@interop/jsonld-signatures': 11.9.0
-      '@noble/hashes': 2.4.0
+      '@noble/hashes': 2.5.0
       '@scure/base': 2.3.0
 
   '@interop/did-io@4.2.2':
@@ -1415,7 +1412,7 @@ snapshots:
 
   '@interop/x25519-key-agreement-key@5.4.1':
     dependencies:
-      '@interop/data-integrity-core': 8.9.0
+      '@interop/data-integrity-core': 8.14.0
       '@noble/curves': 2.4.0
       '@scure/base': 2.3.0
 

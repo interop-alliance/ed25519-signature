@@ -25,6 +25,9 @@
   "browser": {
     "./dist/core/sha256.js": "./dist/core/sha256-browser.js"
   },
+  "react-native": {
+    "./dist/core/sha256.js": "./dist/core/sha256-reactnative.js"
+  },
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
@@ -55,10 +58,11 @@
   },
   "license": "BSD-3-Clause",
   "dependencies": {
-    "@interop/data-integrity-core": "^8.9.0",
+    "@interop/data-integrity-core": "^8.14.0",
     "@interop/data-integrity-proof": "^3.4.8",
     "@interop/ed25519-verification-key": "^8.2.2",
     "@interop/jsonld": "^9.0.3",
+    "@noble/hashes": "^2.5.0",
     "canonicalize": "^3.0.0",
     "ed25519-signature-2020-context": "^1.1.0",
     "rdf-canonize": "^5.0.0"
@@ -74,7 +78,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@interop/jsonld-signatures": "^11.9.0",
-    "@interop/security-document-loader": "^10.1.4",
+    "@interop/security-document-loader": "^10.1.6",
     "@playwright/test": "^1.60.0",
     "@types/node": "^25.9.1",
     "@vitest/coverage-v8": "^4.1.7",

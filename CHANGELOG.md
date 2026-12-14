@@ -1,5 +1,12 @@
 # @interop/ed25519-signature Changelog
 
+## 7.3.0 - TBD
+
+### Added
+
+- React Native SHA-256 variant backed by `@noble/hashes`, selected by the
+  `react-native` field in `package.json`.
+
 ## 7.2.5 - 2026-10-12
 
 ### Changed

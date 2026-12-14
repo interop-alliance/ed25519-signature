@@ -122,7 +122,8 @@ src/
   core/                        genuinely shared, deliberately thin
     createVerifier.ts          key import via @interop/ed25519-verification-key
     createSigner.ts            signer wrapper that injects `algorithm`
-    sha256.ts / sha256-browser.ts   platform-split SHA-256
+    sha256.ts / sha256-browser.ts / sha256-reactnative.ts
+                               platform-split SHA-256
     requiredAlgorithm.ts       'Ed25519'
   ed25519-signature-2020/
     index.ts                   Ed25519Signature2020 (DataIntegrityProof subclass)
@@ -170,7 +171,9 @@ Do not try to abstract over them:
   to produce a signer for the sign path.
 - `sha256` — Node (`node:crypto`) with a `crypto.subtle` browser variant,
   remapped via the `browser` field in `package.json`
-  (`./dist/core/sha256.js` → `./dist/core/sha256-browser.js`). The JSON-LD/JCS
+  (`./dist/core/sha256.js` → `./dist/core/sha256-browser.js`). A React Native
+  variant backed by `@noble/hashes` is remapped the same way via the
+  `react-native` field (`./dist/core/sha256-reactnative.js`). The JSON-LD/JCS
   canonicalizers are pure JS and need no split.
 - `requiredAlgorithm = 'Ed25519'`.
 

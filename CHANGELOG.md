@@ -1,6 +1,6 @@
 # @interop/ed25519-signature Changelog
 
-## 7.3.0 - TBD
+## 7.3.0 - 2026-12-13
 
 ### Added
 
